@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox spacing="15" style="-fx-padding: 20px; -fx-background-color: #F8FAFC;" prefWidth="350" prefHeight="220"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.dentalclinic.controllers.BookingDialogController">
+
+    <stylesheets>
+        <URL value="@/styles.css" />
+    </stylesheets>
+
+    <Label text="Выбор даты приема" styleClass="label-title" style="-fx-font-size: 16px;"/>
+    <Label text="Выберите вариант для симуляции записи:" style="-fx-text-fill: #64748B;"/>
+
+    <RadioButton fx:id="todayRadio" text="Сегодня (Демо: прием начнется прямо сейчас)" selected="true">
+        <toggleGroup>
+            <ToggleGroup fx:id="dateGroup"/>
+        </toggleGroup>
+    </RadioButton>
+
+    <RadioButton fx:id="planRadio" text="Через 3 дня (Обычная плановая запись)" toggleGroup="$dateGroup"/>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT" style="-fx-padding: 10px 0 0 0;">
+        <Button text="Отмена" onAction="#handleCancel" style="-fx-background-color: #94A3B8; -fx-text-fill: white;"/>
+        <Button text="Записаться" onAction="#handleBook" styleClass="button-primary"/>
+    </HBox>
+</VBox>

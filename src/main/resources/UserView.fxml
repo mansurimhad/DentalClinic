@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane prefWidth="950" prefHeight="650" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.dentalclinic.controllers.UserController">
+
+    <stylesheets>
+        <URL value="@/styles.css" />
+    </stylesheets>
+
+    <top>
+        <HBox spacing="15" style="-fx-background-color: #3B82F6; -fx-padding: 15px;" alignment="CENTER_LEFT">
+            <Label text="DentalClinic — Главная" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnDoctorsNav" text="🩺 Наши Врачи" onAction="#handleShowDoctorsTab"
+                    style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5px; -fx-cursor: hand;"/>
+
+            <Button text="👤 Личный кабинет" onAction="#handleOpenProfile"
+                    style="-fx-background-color: #FFFFFF; -fx-text-fill: #3B82F6; -fx-font-weight: bold; -fx-background-radius: 5px; -fx-cursor: hand;"/>
+
+            <Button text="Выйти" onAction="#handleLogout"
+                    style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5px; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="mainTabPane" side="TOP" tabClosingPolicy="UNAVAILABLE" style="-fx-tab-max-height: 0; -fx-tab-min-height: 0;">
+            <tabs>
+                <Tab fx:id="servicesTab">
+                    <VBox spacing="15" style="-fx-padding: 20px;">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="searchField" promptText="Поиск услуги по названию..." prefWidth="350"/>
+                            <ComboBox fx:id="categoryComboBox" promptText="Все категории" prefWidth="220"/>
+                            <Button text="Сбросить" onAction="#handleResetFilter" styleClass="button-primary"/>
+                        </HBox>
+
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #F0F4F8;">
+                            <TilePane fx:id="servicesTilePane" hgap="20" vgap="20" style="-fx-padding: 5px;" prefColumns="3" />
+                        </ScrollPane>
+                    </VBox>
+                </Tab>
+
+                <Tab fx:id="doctorsTab">
+                    <VBox spacing="15" style="-fx-padding: 20px;">
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Наши квалифицированные специалисты и их общий рейтинг:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="← Назад к услугам" onAction="#handleShowServicesTab" style="-fx-background-color: #64748B; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        </HBox>
+
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #F0F4F8;">
+                            <TilePane fx:id="doctorsTilePane" hgap="20" vgap="20" style="-fx-padding: 5px;" prefColumns="3" />
+                        </ScrollPane>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

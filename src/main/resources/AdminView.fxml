@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane prefWidth="900" prefHeight="600" style="-fx-background-color: #F8FAFC;"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.dentalclinic.controllers.AdminController">
+
+    <stylesheets>
+        <URL value="@/styles.css" />
+    </stylesheets>
+
+    <top>
+        <HBox spacing="15" style="-fx-background-color: #0F172A; -fx-padding: 15px;" alignment="CENTER_LEFT">
+            <Label text="Панель администратора клиники" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Выйти из системы" onAction="#handleLogout"
+                    style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane side="TOP" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Управление пользователями" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15;">
+                    <Label text="Список зарегистрированных пациентов клиники" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <TableView fx:id="usersTableView" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colUserId" text="ID" prefWidth="50" />
+                            <TableColumn fx:id="colUserFullName" text="ФИО" prefWidth="200" />
+                            <TableColumn fx:id="colUserEmail" text="Email" prefWidth="180" />
+                            <TableColumn fx:id="colUserBirthDate" text="Дата рождения" prefWidth="120" />
+                            <TableColumn fx:id="colUserStatus" text="Статус" prefWidth="120" />
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="15" alignment="CENTER_RIGHT">
+                        <Button fx:id="btnToggleBlock" text="Заблокировать / Разблокировать"
+                                onAction="#handleToggleBlockUser"
+                                style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 15;"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+            <tabs>
+                <Tab text="📋 Все записи пациентов">
+                    <VBox spacing="15" style="-fx-padding: 20px;">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Управление статусом выделенного приема:" style="-fx-font-weight: bold;"/>
+                            <Button fx:id="cancelButton" text="❌ Отменить" onAction="#handleCancelAppointment" style="-fx-background-color: #F43F5E; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        </HBox>
+
+                        <ListView fx:id="appointmentsListView" VBox.vgrow="ALWAYS"
+                                  style="-fx-background-color: transparent; -fx-background-radius: 8px; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-padding: 5px;"/>
+                    </VBox>
+                </Tab>
+                <Tab text="⚙ Управление услугами">
+                    <HBox spacing="20" style="-fx-padding: 20px;">
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label text="Список стоматологических услуг" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <TableView fx:id="servicesCrudTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colCrudId" text="ID" prefWidth="50"/>
+                                    <TableColumn fx:id="colCrudName" text="Название" prefWidth="180"/>
+                                    <TableColumn fx:id="colCrudPrice" text="Цена" prefWidth="80"/>
+                                    <TableColumn fx:id="colCrudCategory" text="Категория" prefWidth="120"/>
+                                    <TableColumn fx:id="colCrudDoctor" text="Врач" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+
+                        <VBox spacing="12" prefWidth="300" style="-fx-background-color: white; -fx-padding: 15px; -fx-background-radius: 8px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);">
+                            <Label text="Редактор услуги" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <Separator/>
+
+                            <Label text="Название услуги:"/>
+                            <TextField fx:id="txtServiceName" promptText="Например, Пломбирование"/>
+
+                            <Label text="Описание:"/>
+                            <TextArea fx:id="txtServiceDesc" prefHeight="70" wrapText="true" promptText="Краткое описание процедуры..."/>
+
+                            <Label text="Стоимость (руб):"/>
+                            <TextField fx:id="txtServicePrice" promptText="5000"/>
+
+                            <Label text="Категория:"/>
+                            <ComboBox fx:id="comboCategory" prefWidth="300" promptText="Выберите категорию"/>
+
+                            <Label text="Закрепленный врач:"/>
+                            <ComboBox fx:id="comboDoctor" prefWidth="300" promptText="Выберите врача"/>
+
+                            <Separator style="-fx-padding: 5px 0px;"/>
+
+                            <Button text="➕ Добавить как новую" onAction="#handleAddService" prefWidth="300" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                            <HBox spacing="10">
+                                <Button text="💾 Сохранить изменения" onAction="#handleUpdateService" HBox.hgrow="ALWAYS" prefWidth="150" style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                                <Button text="🗑 Удалить" onAction="#handleDeleteService" prefWidth="100" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                            </HBox>
+                            <Button text="🧹 Очистить поля" onAction="#handleClearForm" prefWidth="300" style="-fx-background-color: #94A3B8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                        </VBox>
+                    </HBox>
+                </Tab>
+                <Tab text="🗂 Категории услуг">
+                    <HBox spacing="20" style="-fx-padding: 20px;">
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label text="Существующие категории услуг" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <TableView fx:id="categoriesCrudTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colCatId" text="ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colCatName" text="Название категории" prefWidth="400"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+
+                        <VBox spacing="12" prefWidth="300" style="-fx-background-color: white; -fx-padding: 15px; -fx-background-radius: 8px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);">
+                            <Label text="Редактор категории" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <Separator/>
+
+                            <Label text="Название категории:"/>
+                            <TextField fx:id="txtCategoryName" promptText="Например, Ортодонтия"/>
+
+                            <Separator style="-fx-padding: 10px 0px;"/>
+
+                            <Button text="➕ Добавить категорию" onAction="#handleAddCategory" prefWidth="300" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                            <HBox spacing="10">
+                                <Button text="💾 Изменить" onAction="#handleUpdateCategory" HBox.hgrow="ALWAYS" prefWidth="150" style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                                <Button text="🗑 Удалить" onAction="#handleDeleteCategory" prefWidth="100" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                            </HBox>
+                            <Button text="🧹 Очистить" onAction="#handleClearCatForm" prefWidth="300" style="-fx-background-color: #94A3B8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                        </VBox>
+                    </HBox>
+                </Tab>
+                <Tab text="⭐ Рейтинг врачей">
+                    <VBox spacing="15" style="-fx-padding: 20px;">
+                        <Label text="Наши квалифицированные специалисты (Данные из DB View):" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #F8FAFC;">
+                            <TilePane fx:id="doctorRatingTilePane" hgap="20" vgap="20" style="-fx-padding: 5px;" prefColumns="3" />
+                        </ScrollPane>
+                    </VBox>
+                </Tab>
+            </tabs>
+            <Tab text="👨‍⚕ Управление врачами">
+                <HBox spacing="20" style="-fx-padding: 20px;">
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Штат специалистов клиники" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                        <TableView fx:id="doctorsCrudTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colDocId" text="ID" prefWidth="50"/>
+                                <TableColumn fx:id="colDocName" text="ФИО Врача" prefWidth="230"/>
+                                <TableColumn fx:id="colDocSpecialization" text="Специализация" prefWidth="180"/>
+                                <TableColumn fx:id="colDocExperience" text="Стаж (лет)" prefWidth="90"/>
+                            </columns>
+                        </TableView>
+
+                        <HBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                            <Button fx:id="btnOpenAddDoctorMode" text="➕ Принять на работу" onAction="#handleOpenAddMode"
+                                    style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="vboxDoctorCard" spacing="12" prefWidth="300" style="-fx-background-color: white; -fx-padding: 15px; -fx-background-radius: 8px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);">
+                        <Label fx:id="lblDocCardTitle" text="Карточка сотрудника" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                        <Separator/>
+
+                        <Label text="ФИО Врача (строго 3 слова):"/>
+                        <TextField fx:id="txtDocName" promptText="Иванов Иван Иванович"/>
+
+                        <Label text="Специализация:"/>
+                        <ComboBox fx:id="comboDocSpecialization" promptText="Выберите или введите" editable="true" prefWidth="300"/>
+
+                        <Label text="Услуга по профилю:"/>
+                        <ComboBox fx:id="comboDocService" promptText="Выберите услугу" prefWidth="300"/>
+
+                        <Label text="Стаж работы (полных лет):"/>
+                        <TextField fx:id="txtDocExperience" promptText="5"/>
+
+                        <Separator style="-fx-padding: 10px 0px;"/>
+
+                        <Button fx:id="btnSaveNewDoctor" text="💾 Сохранить сотрудника" onAction="#handleAddDoctor" prefWidth="300" style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                        <Button fx:id="btnDeleteDoctor" text="🗑 Уволить сотрудника" onAction="#handleDeleteDoctor" prefWidth="300" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                        <Button text="🧹 Сбросить / Отмена" onAction="#handleClearDocForm" prefWidth="300" style="-fx-background-color: #94A3B8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

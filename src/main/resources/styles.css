@@ -1,0 +1,118 @@
+/* Главный фон окон */
+.root {
+    -fx-background-color: #F2F7F5; /* Очень мягкий, едва заметный мятно-серый оттенок */
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+/* Красивые заголовки */
+.label-title {
+    -fx-text-fill: #1A365D; /* Глубокий синий */
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Стили для текстовых полей (Email, Пароль) */
+.text-field, .password-field, .date-picker {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 5px;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 14px;
+}
+
+/* Эффект при клике на текстовое поле */
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #3B82F6; /* Яркий голубой акцент */
+    -fx-background-color: #FFFFFF;
+}
+
+/* Главная медицинская кнопка "Войти" / "Зарегистрироваться" */
+/* Главная медицинская кнопка (теперь мягкая зеленая и округлая) */
+.button-primary {
+    -fx-background-color: #2E7D32; /* Мягкий темно-зеленый базовый цвет */
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20px;   /* Сильное закругление (было 5px) */
+    -fx-border-radius: 20px;
+    -fx-cursor: hand;
+    -fx-transition: 0.3s;
+}
+
+/* Эффект при наведении на главную кнопку */
+.button-primary:hover {
+    -fx-background-color: #388E3C; /* Чуть более яркий зеленый при наведении */
+}
+
+/* Стили для обычных кнопок в системе (если используются без класса button-primary) */
+.button {
+    -fx-background-radius: 20px;   /* Делаем все стандартные кнопки округлыми */
+    -fx-border-radius: 20px;
+}
+
+.button-primary:hover {
+    -fx-background-color: #2563EB; /* Чуть темнее при наведении */
+}
+
+/* Ссылки (Нет аккаунта? Назад) */
+.button-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2563EB;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+.button-link:hover {
+    -fx-text-fill: #1D4ED8;
+}
+/* Контейнер самой карточки */
+.service-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 15px;
+    -fx-pref-width: 260px; /* Фиксированная ширина карточки */
+    -fx-pref-height: 220px; /* Фиксированная высота карточки */
+    /* Имитация легкой тени */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}
+
+/* Эффект при наведении мыши на карточку */
+.service-card:hover {
+    -fx-border-color: #3B82F6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 10, 0, 0, 4);
+}
+
+/* Стили текста внутри карточки */
+.card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A365D;
+}
+
+.card-category {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3B82F6;
+    -fx-background-color: #E0F2FE;
+    -fx-background-radius: 4px;
+    -fx-padding: 2px 6px;
+}
+
+.card-doctor {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+    -fx-font-style: italic;
+}
+
+.card-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.card-price {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #10B981; /* Зеленый цвет для цены */
+}

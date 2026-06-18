@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox spacing="15" style="-fx-padding: 20px; -fx-background-color: #F0F4F8;" prefWidth="400" prefHeight="350"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.dentalclinic.controllers.LeaveReviewController">
+
+    <stylesheets>
+        <URL value="@/styles.css" />
+    </stylesheets>
+
+    <Label text="Оставить отзыв об услуге" styleClass="label-title" style="-fx-font-size: 18px;"/>
+
+    <Label fx:id="serviceNameLabel" text="Услуга: " style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E3A8A;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Ваша оценка (1-5):" style="-fx-font-size: 14px;"/>
+        <ComboBox fx:id="ratingComboBox" prefWidth="80"/>
+    </HBox>
+
+    <TextArea fx:id="commentTextArea" promptText="Напишите ваше впечатление от визита к врачу..."
+              prefHeight="120" wrapText="true" style="-fx-font-size: 13px;"/>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Отмена" onAction="#handleCancel" style="-fx-background-color: #94A3B8; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Отправить" onAction="#handleSubmit" styleClass="button-primary"/>
+    </HBox>
+</VBox>

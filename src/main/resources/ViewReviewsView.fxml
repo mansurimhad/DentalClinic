@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox spacing="15" style="-fx-padding: 20px; -fx-background-color: #F8FAFC;" prefWidth="450" prefHeight="450"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.dentalclinic.controllers.ViewReviewsController">
+
+    <stylesheets>
+        <URL value="@/styles.css" />
+    </stylesheets>
+
+    <Label fx:id="serviceTitleLabel" text="Отзывы об услуге" styleClass="label-title" style="-fx-font-size: 18px;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #E0F2FE; -fx-padding: 10px; -fx-background-radius: 5px;">
+        <Label text="⭐ Средняя оценка пациентов:" style="-fx-font-weight: bold; -fx-text-fill: #0369A1;"/>
+        <Label fx:id="averageRatingLabel" text="0.0 / 5" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #0369A1;"/>
+    </HBox>
+
+    <ListView fx:id="reviewsListView" VBox.vgrow="ALWAYS" style="-fx-background-radius: 5px;" />
+
+    <Button text="Закрыть" onAction="#handleClose" style="-fx-background-color: #94A3B8; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="100"/>
+</VBox>

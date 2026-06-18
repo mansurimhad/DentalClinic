@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox spacing="15" alignment="CENTER" prefWidth="400" prefHeight="450"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.dentalclinic.controllers.LoginController">
+
+    <stylesheets>
+        <URL value="@/styles.css" />
+    </stylesheets>
+
+    <Label text="DENTAL CLINIC" styleClass="label-title"/>
+
+    <TextField fx:id="emailField" promptText="Email" maxWidth="280"/>
+
+    <PasswordField fx:id="passwordField" promptText="Пароль" maxWidth="280"/>
+
+    <Button text="Войти" onAction="#handleLogin" maxWidth="280" styleClass="button-primary"/>
+
+    <Button text="Нет аккаунта? Зарегистрироваться" onAction="#handleShowRegister" styleClass="button-link"/>
+
+    <Label fx:id="messageLabel" textFill="red" style="-fx-font-size: 13px;"/>
+
+</VBox>
